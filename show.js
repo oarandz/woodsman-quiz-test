@@ -35,13 +35,13 @@ export function mountShow(root,{data,groups,esc,icon,logo,mediaUrl,get,put}){
  const strip=(label,right='')=>'<div class="sh-strip"><div class="eyebrow">'+label+'</div>'+right+'</div>';
  const marker=(r,round)=>'<span class="sh-round">Round '+pad(r+1)+'</span>'+icon(round.symbol)+round.name;
  const controlsBar=(label,symbol='ChevronRight',extra='')=>'<nav class="sh-actions" aria-label="Answer show">'+
-   (pos?button('back','Back','ChevronLeft','plain sh-back'):'')+extra+button('next',label,symbol,'primary sh-next')+'</nav>';
+   (pos?button('back','Back','ChevronLeft','plain sh-back').replace('<button ','<button aria-label="Back" '):'')+extra+button('next',label,symbol,'primary sh-next')+'</nav>';
  const textAnswer=(p,q,j)=>String(p.answers[q.id]?.[j]??'').trim();
  function guesses(q,revealed){
    const track=q.id[0]==='t';
    const answered=players.filter(p=>[0,1].some(j=>textAnswer(p,q,j))).length;
    return '<div class="sh-sub"><h2>Everyone’s answers</h2><span>'+answered+' of '+players.length+' answered</span></div>'+
-     '<ul class="sh-guesses">'+players.map(p=>{
+     '<ul class="sh-guesses'+(players.length>10?' sh-many':'')+'">'+players.map(p=>{
        const correct=revealed&&pts(p,q)>0;
        const reply=j=>esc(textAnswer(p,q,j))||'<i>'+(track?(j?'No artist':'No title'):'No answer')+'</i>';
        return '<li class="sh-card'+(me(p)?' sh-me':'')+(correct?' sh-credit':'')+'">'+name(p)+
@@ -180,7 +180,7 @@ export function mountShow(root,{data,groups,esc,icon,logo,mediaUrl,get,put}){
    const step=steps[pos],{r,i,q,kind}=step;
    const screen=q?question(step):kind==='board'||kind==='standings'?board(r):feature(kind);
    const navigation=furthest>0&&kind!=='standings'?button('menu','Show menu','Menu'):'';
-   root.innerHTML='<div class="sh-stage sh-'+kind+'"><div class="sh-tools">'+
+   root.innerHTML='<div class="sh-stage sh-'+(kind==='board'?'scores':kind)+'"><div class="sh-tools">'+
      (pos&&pos<final?'<div class="sh-progress" aria-label="Round '+(r+1)+' of '+rounds.length+'">'+rounds.map((v,j)=>'<i class="'+(j<r?'past':j===r?'now':'')+'"></i>').join('')+'</div>':'<span></span>')+
      navigation+'</div><div class="sh-scene">'+screen+'</div></div>';
    root.dataset.screen=kind;
@@ -213,7 +213,9 @@ export function mountShow(root,{data,groups,esc,icon,logo,mediaUrl,get,put}){
  }
  function revealPlot(replay=false){
    busy=true;
-   window.scrollTo(0,0);
+   // Keep the counter and the animated scale visible on short phone screens.
+   const plotTop=$('[data-line]').getBoundingClientRect?.().top;
+   window.scrollTo(0,plotTop==null?0:Math.max(0,window.scrollY+plotTop-35));
    $('.sh-actions').innerHTML=button('skip','Skip reveal','SkipForward','secondary');
    if(replay){
      $('.sh-source')?.remove();

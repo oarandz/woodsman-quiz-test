@@ -27,7 +27,7 @@ $('#help').onclick=()=>$('#rules').showModal();
 $('#dismiss').onclick=()=>$('#rules').close();
 $('#rules').onclick=e=>{if(e.target===$('#rules') && e.clientX<e.target.getBoundingClientRect().left)e.target.close()};
 async function api(op,fields={},keepalive=false){
- const body=JSON.stringify({req:{op,...(op==='join'||op==='login'||op==='check'?{invite}:{token}),...fields}});
+ const body=JSON.stringify({req:{op,showVersion:3,...(op==='join'||op==='login'||op==='check'?{invite}:{token}),...fields}});
  const r=await fetch(endpoint,{method:'POST',headers:{apikey:publicKey,'Content-Type':'application/json'},body,keepalive,signal:AbortSignal.timeout(15500)});
  if(!r.ok) throw Error('Could not reach the quiz. Check your connection and try again.');
  const a=await r.json();
@@ -259,7 +259,23 @@ function bindAudio(){
  for(const b of $$('[data-action=next], [data-action=skip]'))b.onclick=()=>index===14?go('home'):change(index+1);
  }
 }
+// Load the separate answer show only after the server confirms the lock.
+function showResults(){
+ frame('<div class="show-root"><p class="pending">Opening the answer show…</p></div>',true);
+ const root=$('.show-root'),snapshot=data;
+ let cancelled=false;
+ cleanup=()=>{cancelled=true};
+ import('./show.js?v=3').then(({mountShow})=>{
+   if(cancelled||snapshot!==data)return;
+   cleanup=mountShow(root,{data:snapshot,groups,esc,icon,logo,mediaUrl,get,put});
+ }).catch(()=>{
+   if(cancelled||snapshot!==data)return;
+   frame('<div class="pending"><h1>Answers locked</h1><p>The show couldn’t load. Your saved answers are safe.</p><button class="primary" id="restartShow">Reload the show</button></div>');
+   $('#restartShow').onclick=()=>location.reload()
+ })
+}
 function render(){
+ if(closed)return showResults();
  frame(mast()+(view==='home'?dashboard():view==='results'?results():playing())+
  (!closed?'<div class="foot"><span>'+icon('LockKeyhole')+' Edits close at 6pm UK</span><button id="save" class="plain" aria-live="polite" disabled></button></div>':'<div class="foot"><span>TEST · Answers locked</span><button class="plain" data-action="results">'+icon('Trophy')+' Group scores</button></div>'),true);
  if(!closed){progress();status(Object.keys(pending).length?'Saving…':'Saved');$('#save').onclick=()=>flush()}
