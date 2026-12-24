@@ -1,0 +1,161 @@
+/* After the lock, the answer show takes over the same starfield and chrome. */
+.show-root {flex:1;min-width:0;display:flex;flex-direction:column;--shine:#ffdd77;--ice:#bfdfff;--night:#07172f}
+.sh-stage {margin:0 auto;width:min(100%,1020px);flex:1;display:flex;flex-direction:column;position:relative;isolation:isolate}
+.sh-stage h1:focus,.sh-stage h2:focus {outline:0}
+.sh-stage::before,.sh-stage::after {content:"";position:fixed;inset:-5vh 0 auto;height:110vh;z-index:-1;pointer-events:none;
+ background:conic-gradient(from 140deg at 7% 0%,transparent 0deg,#76cbff12 4deg,#8ccfff33 11deg,#87ceff09 18deg,transparent 22deg);
+ mask-image:linear-gradient(#000,transparent 92%);transform-origin:7% 0;animation:shBeam 10s ease-in-out infinite alternate}
+.sh-stage::after {transform-origin:93% 0;background:conic-gradient(from 196deg at 93% 0%,transparent,#ffa8dd0c 5deg,#afb7ff30 12deg,#ffa5c909 22deg,transparent 24deg);animation-delay:-7s}
+@keyframes shBeam {from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+.sh-tools,.sh-strip,.sh-sub,.sh-actions,.sh-options,.sh-stat,.sh-locked {display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.sh-tools {min-height:54px}
+.sh-tools:has(>span:only-child) {min-height:0}
+.sh-progress {display:flex;gap:5px;width:min(40%,240px);transform:skewX(-20deg)}
+.sh-progress i {flex:1;height:6px;background:#a3c7fa3d;border-radius:1px}
+.sh-progress .past {background:var(--ice)}
+.sh-progress .now {background:linear-gradient(100deg,#ff2971,#ff9a36);box-shadow:0 0 13px #fd126961}
+.sh-strip {margin:4px 0 0;padding:0 0 .9rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sh-strip strong,.sh-stat,.sh-sub>span,.sh-label,.sh-points,.sh-earned {font:400 1.24rem/1.12 var(--display);letter-spacing:.055em}
+.sh-strip strong {color:var(--ice)}
+.sh-strip .eyebrow {font-size:1.5rem;color:white;letter-spacing:.04em}
+.sh-strip .icon {width:1.05em;height:1.05em;color:var(--gold)}
+.sh-round {color:var(--gold);padding-right:.8rem;margin-right:.25rem;border-right:1px solid var(--line)}
+.sh-scene {flex:1;display:flex;flex-direction:column;min-width:0}
+.sh-prompt {padding:clamp(16px,3vh,32px) 0 0;text-align:center}
+.sh-prompt h1 {font-size:clamp(1.85rem,3.7vw,3.25rem);line-height:1.06;letter-spacing:.018em;text-wrap:balance;max-width:990px;margin:auto;text-shadow:0 3px 9px #030c24b3}
+.sh-listen {display:flex;justify-content:center;margin:1rem 0 .35rem}
+.sh-listen button {font-size:1.2rem;padding:.5rem 1rem;min-height:40px}
+.sh-locked {margin:1rem auto .3rem;justify-content:center;gap:.42rem;min-height:38px;color:#b7d0ed}
+.sh-locked span {width:10px;height:10px;background:var(--gold);border-radius:50%;box-shadow:0 0 12px #ffd67299}
+.sh-locked b {font:400 1.2rem/1.15 var(--display);letter-spacing:.08em;margin-left:.4rem}
+.sh-roll span {animation:shDot .45s ease-in-out}
+.sh-roll span:nth-child(2){animation-delay:70ms}
+.sh-roll span:nth-child(3){animation-delay:140ms}
+@keyframes shDot {50%{transform:translateY(-12px) scale(1.5);background:white}}
+.sh-key {margin:1.15rem auto .4rem;position:relative;padding:1.05rem clamp(1rem,3vw,3rem);
+ border-block:1px solid #ffdd77aa;border-image:linear-gradient(90deg,transparent,#efb544,#fff5b8,#efb544,transparent) 1;
+ background:linear-gradient(90deg,transparent,#5831283d,#6d442e6b,#5831283d,transparent),radial-gradient(ellipse,#ffc04f24,transparent 70%);animation:shLand .47s both}
+.sh-key .eyebrow,.sh-feature .eyebrow {justify-content:center;color:#ffe9ae}
+.sh-key .eyebrow .icon {height:1.05em;width:1.05em}
+.sh-key h2 {margin:.32rem 0 0;font-size:clamp(2.3rem,5vw,4.2rem);color:var(--shine);overflow-wrap:anywhere;text-shadow:0 3px 0 #7d4528,0 0 28px #ffc42642}
+.sh-key strong {font-size:1.3rem;color:#fff3ce}
+.sh-key p {max-width:700px;margin:.6rem auto 0;color:#ffecc6}
+.sh-sub {margin:1.25rem 0 .75rem}
+.sh-sub h2 {font-size:1.63rem}
+.sh-sub>span {font-size:1.13rem;color:var(--ice)}
+.sh-guesses {list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.55rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sh-card,.sh-row {border:1px solid #749bd462;background:linear-gradient(106deg,#1e3a5ef2,#0e2242fa);border-radius:12px;box-shadow:0 3px 10px #020b1c24}
+.sh-card {display:grid;align-items:center;grid-template-columns:minmax(0,31%) 1fr auto;gap:.65rem;min-height:54px;padding:.65rem .95rem}
+.sh-guesses .sh-card:not(:has(.sh-earned)){grid-template-columns:minmax(0,31%) 1fr}
+.sh-name,.sh-reply {overflow-wrap:anywhere;line-height:1.35}
+.sh-name {color:#cbe2ff;font-size:.96rem}
+.sh-name small {color:#ff97b9;letter-spacing:.04em;font-size:.74rem;text-transform:uppercase}
+.sh-card.sh-me,.sh-row.sh-me {border-color:#ff749f;box-shadow:inset 3px 0 #f94380}
+.sh-reply {font-size:1.04rem;font-weight:600;white-space:pre-line}
+.sh-reply i {color:#adbfdb;font-size:.9rem;font-weight:400}
+.sh-reply span {color:#c1d7f6;display:block;font-size:.92rem;font-weight:400;margin-top:.16rem}
+.sh-earned {color:#a6bbd4;display:flex;align-items:center;gap:.18em}
+.sh-earned .icon {width:.85em;height:.85em;stroke-width:3}
+.sh-credit {background:linear-gradient(110deg,#153a51,#104348)}
+.sh-credit .sh-earned {color:#74ffca;animation:shLand .4s both}
+.sh-plot {padding:clamp(12px,2vw,24px);margin:1.35rem auto 0;width:100%}
+.sh-plot p {font-size:.9rem;margin:.65rem 0 0;overflow-wrap:anywhere}
+.sh-actions {position:sticky;z-index:4;bottom:0;justify-content:flex-end;margin-top:auto;padding:1.15rem .25rem max(1.3rem,env(safe-area-inset-bottom));background:linear-gradient(transparent,#06142bf5 22%,#06142b);box-shadow:0 18px 0 #06142b}
+.sh-back {margin-right:auto}
+.sh-next {min-width:218px;flex-direction:row-reverse}
+.sh-actions .sh-next:has(use[href$=Sparkles]){flex-direction:row}
+.sh-board {margin:1.3rem auto 1rem;width:min(100%,775px);text-align:center}
+.sh-board h1,.sh-feature h1 {font-size:clamp(3.1rem,6.2vw,5.6rem);text-shadow:0 4px 0 #0c2144,0 7px 15px #05163080}
+.sh-table {margin:1.15rem auto 0;display:grid;gap:6px;text-align:left}
+.sh-row {display:grid;align-items:center;grid-template-columns:3.75rem minmax(0,1fr) 5rem;gap:.6rem;padding:.55rem 1rem;min-height:48px;animation:shEntry .35s calc(var(--order,0)*45ms) both}
+.sh-pair .sh-row {grid-template-columns:3.75rem minmax(0,1fr) 5rem 5rem}
+.sh-row>:first-child {text-align:center}
+.sh-row>:nth-child(n+3) {text-align:right;color:#c7ddff}
+.sh-row .sh-name {font-size:1.05rem;color:white}
+.sh-row strong,.sh-row>b:first-child {font:400 1.75rem/1 var(--display);letter-spacing:.03em}
+.sh-row strong:last-child {color:white;font-size:1.9rem}
+.sh-label {background:none;min-height:0;font-size:1.15rem;color:var(--ice);border:0;box-shadow:none;padding-block:.25rem}
+.sh-lead {color:var(--gold);background:linear-gradient(105deg,#643d27,#472540 55%,#432a28);border-color:#ffd067}
+.sh-lead .sh-name,.sh-lead strong:last-child {color:#ffe18f}
+@keyframes shEntry {from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shLand {0%{opacity:0;transform:scale(.85)}70%{opacity:1;transform:scale(1.04)}100%{transform:scale(1)}}
+.sh-feature {margin:auto 0;text-align:center;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:clamp(1.5rem,6vh,4.5rem) 0;position:relative;animation:shLand .55s both}
+.sh-feature .logo {width:min(78%,475px);margin:0 auto 1.4rem;max-height:30svh;object-fit:contain}
+.sh-feature .eyebrow {font-size:clamp(1.25rem,2.3vw,1.6rem);gap:1rem}
+.sh-feature .eyebrow:before,.sh-feature .eyebrow:after {content:"";width:clamp(22px,6vw,92px);height:2px;background:linear-gradient(to right,transparent,#f5c753)}
+.sh-feature .eyebrow:after {transform:scaleX(-1)}
+.sh-feature h1 {margin:.7rem auto .45rem;font-size:clamp(3.6rem,9vw,7.5rem);overflow-wrap:anywhere;max-width:100%;line-height:.93}
+.sh-feature .primary {margin:1.75rem auto 1.2rem;font-size:1.8rem;padding:1rem 2rem .9rem;min-width:min(100%,270px)}
+.sh-feature p {margin:.2rem auto;max-width:36ch}
+.sh-stat {font-size:clamp(1.15rem,2.4vw,1.65rem);color:#d2e6ff;margin-top:.35rem}
+.sh-stat i {font:normal .6em/1 sans-serif;color:var(--gold)}
+.sh-emblem {color:var(--gold);filter:drop-shadow(0 0 18px #ffb73677);font-size:clamp(3.7rem,9vw,6rem);margin-bottom:1.25rem;line-height:1}
+.sh-emblem .icon {stroke-width:1.45;fill:#ffc13330}
+.sh-winner::before,.sh-winner::after,.sh-final::before,.sh-final::after {filter:sepia(1) brightness(1.5);animation-duration:3.5s}
+.sh-champion:before {content:"";position:fixed;pointer-events:none;z-index:-1;inset:-20%;background:repeating-conic-gradient(#ffd35a24 0deg,transparent 6deg,transparent 14deg),radial-gradient(ellipse,#ff87064f,transparent 65%);mask-image:radial-gradient(closest-side,black,transparent 100%)}
+.sh-champion h1 {font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;font-weight:900;color:#ffe58e;letter-spacing:-.045em;line-height:1.03;text-shadow:0 4px 0 #96602b,0 0 35px #ffdd662e;font-size:clamp(3.1rem,8vw,6.9rem);animation:shLand .6s both}
+.sh-champion h1 span {font-size:.6em;color:white}
+.sh-points {font-size:clamp(2.8rem,6vw,4.25rem);color:#fff;text-shadow:0 4px 8px #050d21;margin-top:.65rem}
+.sh-points small {font-size:.55em}
+.sh-countdown>div[aria-hidden] {display:grid;place-items:center}
+.sh-countdown b {font:400 clamp(9rem,35vh,23rem)/1.1 var(--display);grid-area:1/1;opacity:0;animation:shCount 1.05s calc(var(--beat)*1.05s) both;color:var(--gold)}
+@keyframes shCount {0%{opacity:0;transform:scale(1.45)}20%,68%{opacity:1;transform:scale(1);text-shadow:0 0 58px #ffb7006e}100%{opacity:0;transform:scale(.65)}}
+.sh-confetti {position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.sh-confetti i {position:absolute;top:-32px;left:var(--x);height:18px;width:8px;background:var(--tone);animation:shFall var(--d) var(--t) linear both}
+@keyframes shFall {to{transform:translate(24px,110vh) rotate(540deg) rotateY(800deg)}}
+.sh-menu {width:min(94vw,650px);padding:1.5rem;max-height:88svh;overscroll-behavior:contain}
+.sh-menu .sh-strip {padding:0 0 .5rem}
+.sh-menu .sh-chapter {padding:.7rem 0;border-bottom:1px solid var(--line)}
+.sh-menu .secondary {font-size:1.15rem;min-height:40px;padding:.5rem .75rem;min-width:40px}
+.sh-menu .sh-chapter>button {background:none;border:0;box-shadow:none;color:var(--gold);font-size:1.35rem;padding-left:0}
+.sh-chapter>div,.sh-options {display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.38rem}
+.sh-options {margin-top:1.2rem;justify-content:flex-start}
+@media(max-width:740px){
+ .sh-tools {min-height:46px}
+ .sh-guesses {grid-template-columns:minmax(0,1fr);gap:.4rem}
+ .sh-strip .eyebrow {font-size:1.18rem;gap:.45rem}
+ .sh-strip strong,.sh-sub>span {font-size:1rem}
+ .sh-round {margin:0;padding-right:.55rem}
+ .sh-strip {gap:.35rem .75rem;padding-bottom:.55rem}
+ .sh-sub {margin:.9rem 0 .55rem;flex-wrap:wrap;gap:.35rem}
+ .sh-sub h2 {font-size:1.35rem}
+ .sh-actions {gap:.65rem;padding-top:1rem}
+ .sh-actions button {font-size:1.21rem;padding:.65rem .8rem;min-width:0;gap:.3rem}
+ .sh-actions .plain {font-family:var(--display);font-weight:400;padding:.35rem .2rem}
+ .sh-actions .plain .icon {width:1em}
+ .sh-actions .sh-next {flex:1;max-width:240px}
+ .sh-actions:has(.sh-replay) .sh-back span {display:none}
+ .sh-actions:has(.sh-replay) .sh-back {min-width:36px}
+ .sh-stat {gap:.45rem}
+ .sh-menu {padding:1rem}
+ .sh-card {padding:.55rem .72rem;gap:.4rem;min-height:48px}
+ .sh-card .sh-name {font-size:.9rem}
+ .sh-card .sh-reply {font-size:1rem}
+ .sh-prompt h1 {font-size:clamp(1.6rem,6.4vw,2.32rem)}
+ .sh-key {padding:.8rem .2rem;margin-top:.88rem}
+ .sh-key .eyebrow {font-size:1.02rem}
+ .sh-row {padding:.5rem .65rem;gap:.45rem;grid-template-columns:2.5rem minmax(0,1fr) 4.6rem}
+ .sh-pair .sh-row {grid-template-columns:2.5rem minmax(0,1fr) 3.55rem 2.7rem}
+ .sh-label {font-size:1rem}
+ .sh-row .sh-name {font-size:.95rem}
+ .sh-feature .eyebrow {gap:.5rem}
+ .sh-feature .primary {font-size:1.52rem}
+ .sh-feature h1 {font-size:clamp(3rem,13vw,5.3rem)}
+ .sh-feature .logo {width:91%;max-height:28svh}
+}
+@media(max-width:420px){
+ .sh-actions .sh-next {font-size:1.1rem;padding:.6rem .52rem}
+ .sh-actions:has(.sh-replay) .sh-next .icon {display:none}
+ .sh-card .sh-name small {display:block}
+ .sh-feature .eyebrow {font-size:1.1rem}
+ .sh-stat {font-size:1.05rem}
+ .sh-strip .eyebrow {font-size:1.08rem}
+ .sh-strip strong {font-size:.96rem}
+ .sh-card .sh-earned .icon {display:none}
+ .sh-sub {gap:.3rem}
+ .sh-sub>span {font-size:.94rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .sh-confetti {display:none}
+ .sh-stage::before,.sh-stage::after {animation:none}
+}
