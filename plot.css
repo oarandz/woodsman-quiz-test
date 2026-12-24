@@ -1,0 +1,169 @@
+.plot-box {
+  --plot-gold:#ffda69;
+  --plot-self:#ff3475;
+  --plot-silver:#c5dcf6;
+  --plot-dim:#a7bdd6;
+  --plot-light:0%;
+  --plot-label:clamp(5.4rem,29%,12.5rem);
+  width:100%; min-width:0; color:#f9fcff;
+  font-variant-numeric:tabular-nums;
+  container:bfq-plot / inline-size;
+}
+.plot-box *, .plot-box *::before, .plot-box *::after { box-sizing:border-box }
+.plot-top {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:.6rem; padding:.75rem 0; flex-wrap:wrap;
+}
+.plot-result { display:flex; flex-direction:column; align-items:flex-start; min-width:0 }
+.plot-caption,.plot-count {
+  font-size:.8125rem; line-height:1.2; letter-spacing:.075em;
+  color:var(--plot-dim); font-weight:700; text-transform:uppercase;
+}
+.plot-counter {
+  font:400 clamp(2.6rem,8cqw,4.4rem)/1 var(--display,"Bebas Neue",sans-serif);
+  letter-spacing:.02em; margin-top:.2rem;
+  overflow-wrap:anywhere; max-width:100%;
+}
+.plot-unit { color:var(--plot-silver); font-size:.9375rem }
+.plot-box .plot-action {
+  display:flex; align-items:center; justify-content:center;
+  min-height:46px; padding:.84rem 1.35rem; border-radius:10px;
+  font-family:inherit;
+  font-weight:700; font-size:1rem; line-height:1.1;
+  color:#071426; background:linear-gradient(170deg,#ffedaa,var(--plot-gold));
+  border:1px solid #ffefb4; box-shadow:0 3px 0 #b08029,0 5px 16px #03091463;
+  transition:filter .16s,transform .16s; cursor:pointer;
+}
+.plot-box .plot-action:hover { filter:brightness(1.08); transform:translateY(-1px) }
+.plot-box .plot-action:active { transform:translateY(1px) }
+.plot-box .plot-action:focus-visible,.plot-graph:focus-visible {
+  outline:3px solid #fff; outline-offset:4px;
+}
+.plot-box:not([data-phase=ready]) .plot-action {
+  color:#fff; border-color:#89aaca; background:#102742; box-shadow:none;
+}
+.plot-callout:not(:empty) {
+  padding:.2rem 0 .9rem; color:var(--plot-gold); text-align:left;
+  font-size:1.05rem; line-height:1.4; font-weight:700; overflow-wrap:anywhere;
+}
+.plot-graph {
+  border:1px solid #b0cef54a; border-radius:14px;
+  background:linear-gradient(120deg,#061224c9,#07172994);
+  max-height:min(56dvh,32rem); overflow:auto; overscroll-behavior-x:contain;
+  scrollbar-color:#567499 #0c1d34; scrollbar-width:thin;
+}
+.plot-head,.plot-row {
+  display:grid; grid-template-columns:var(--plot-label) minmax(0,1fr);
+  gap:1rem; align-items:stretch; padding:0 1.2rem 0 1rem; text-align:left;
+}
+.plot-head {
+  position:sticky; top:0; z-index:4; align-items:center;
+  height:3.5rem; background:linear-gradient(180deg,#1a3352,#0e2139);
+  box-shadow:0 4px 12px #02071140;
+}
+.plot-scale { position:relative; height:100% }
+.plot-tick { position:absolute; top:.4rem; transform:translateX(-50%); color:#e2eeff; font-size:.875rem; line-height:1.25; white-space:nowrap }
+.plot-tick:first-child { transform:none }
+.plot-tick:nth-child(5) { transform:translateX(-100%) }
+.plot-ruler {
+  position:absolute; inset:auto 0 .75rem; height:4px; border-radius:4px;
+  background:linear-gradient(#f9fdff,#9eb2cb 62%,#587390);
+}
+.plot-ruler::before {
+  content:""; position:absolute; inset:-6px 0 0;
+  background:repeating-linear-gradient(90deg,#97b3d2b3 0 1px, transparent 1px 5%);
+  border-right:1px solid #97b3d2b3;
+}
+.plot-dot,.plot-needle,.plot-pin::before {
+  position:absolute; top:50%; width:12px; height:12px;
+  transform:translate(-50%,-50%); border-radius:50%;
+  background:var(--plot-silver); border:2px solid #10223c;
+}
+.plot-dot { transition:left .5s }
+.plot-dot.plot-me { background:var(--plot-self); z-index:1; box-shadow:0 0 0 1px #ff9cbd }
+.plot-needle {
+  left:var(--plot-light); opacity:0; z-index:2; width:17px; height:17px;
+  transform:translate(-50%,-50%) rotate(45deg); border-radius:4px;
+  background:var(--plot-gold); border-color:#fff6cf;
+  box-shadow:0 0 9px 2px #ffbd39c9,0 0 20px 2px #ffd56d80;
+}
+.plot-row { --plot-ink:var(--plot-silver); min-height:3rem; border-top:1px solid #c5dcf619 }
+.plot-row.plot-me { --plot-ink:var(--plot-self); background:#ff347512 }
+.plot-label { padding:.65rem 0; align-self:center; overflow-wrap:anywhere; line-height:1.3 }
+.plot-name { color:#f0f7ff; font-size:1rem; font-weight:600 }
+.plot-you { font-weight:700; color:#ff94b5; font-size:.8125rem; margin-left:.35rem }
+.plot-points:not(:empty) { color:#c1d5ed; font-size:.875rem; padding-top:.15rem }
+.plot-winner .plot-points,.plot-winner .plot-name { color:var(--plot-gold) }
+.plot-winner { background:linear-gradient(90deg,#ffda6910,transparent) }
+.plot-lane { position:relative; min-width:0 }
+.plot-lane::before,.plot-lane::after,.plot-gap { content:""; position:absolute }
+.plot-lane::before { top:50%; left:0; width:100%; height:1px; background:#b6d3fc42 }
+.plot-lane::after {
+  display:none; top:0; bottom:0; left:var(--plot-light);
+  width:2px; transform:translateX(-50%); background:var(--plot-gold);
+  box-shadow:0 0 9px 1px #ffbd39a6;
+}
+.plot-gap {
+  top:calc(50% - 2px); height:4px; display:none; border-radius:2px;
+  left:min(var(--plot-light),var(--plot-x)); right:calc(100% - max(var(--plot-light),var(--plot-x)));
+  background:var(--plot-ink); opacity:.7;
+}
+.plot-pin {
+  position:absolute; left:var(--plot-x); top:50%; width:0; height:0;
+  color:var(--plot-ink); z-index:1; transition:left .5s;
+}
+.plot-pin::before { content:""; background:currentColor; border:2px solid #07152a; box-shadow:0 0 0 1px currentColor }
+.plot-value {
+  position:absolute; top:0; left:.7rem; transform:translateY(-50%); padding:.14rem .25rem;
+  border-radius:.3rem; background:#0b1e35; color:#ecf5ff; font-size:1rem; font-weight:700; line-height:1.3;
+}
+.plot-me .plot-value { color:#ffa8c4 }
+.plot-left .plot-value { left:auto; right:.7rem }
+.plot-compact { display:none; font-weight:700; color:var(--plot-silver) }
+.plot-me .plot-compact { color:#ffa8c4 }
+.plot-empty { padding:1rem; text-align:center; color:var(--plot-silver) }
+.plot-box:not([data-phase=ready]) .plot-counter { color:var(--plot-gold); text-shadow:0 0 25px #ffc74455 }
+.plot-box:not([data-phase=ready]) .plot-needle { opacity:1 }
+.plot-box:not([data-phase=ready]) .plot-lane::after,.plot-box[data-phase=done] .plot-gap { display:block }
+.plot-box[data-phase=done] .plot-winner .plot-pin::before { box-shadow:0 0 0 2px var(--plot-gold),0 0 12px #ffda69a8 }
+@container bfq-plot (max-width:37rem) {
+  .plot-tick:nth-child(even),.plot-wide .plot-tick:nth-child(3) { display:none }
+  .plot-head,.plot-row { padding:0 .85rem 0 .625rem; gap:.65rem }
+  .plot-caption,.plot-count { font-size:.75rem }
+  .plot-name,.plot-value { font-size:.9375rem }
+  .plot-box .plot-action { padding:.8rem .95rem }
+  .plot-tick,.plot-points:not(:empty) { font-size:.8125rem }
+  .plot-you { display:block; margin-left:0 }
+  .plot-long { font-size:.8125rem }
+}
+@container bfq-plot (max-width:22rem) {
+  .plot-tick:nth-child(3) { display:none }
+  .plot-count { letter-spacing:0 }
+  .plot-value { font-size:.875rem; padding:.12rem .16rem }
+  .plot-long { font-size:.75rem }
+  .plot-box .plot-action { font-size:.9375rem; padding:.75rem }
+}
+@container bfq-plot (max-width:26rem) {
+  .plot-row:has(.plot-long) .plot-compact { display:block }
+  .plot-long { display:none }
+}
+@container bfq-plot (max-width:19rem) {
+  .plot-compact { display:block }
+  .plot-value { display:none }
+  .plot-tick { font-size:.75rem }
+  .plot-head,.plot-row { grid-template-columns: minmax(3.5rem,31%) minmax(0,1fr) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .plot-box[data-phase=running] .plot-caption { animation:plot-pulse 1s ease-in-out infinite alternate }
+  .plot-box[data-phase=done] .plot-counter { animation:plot-hit .56s ease-out; transform-origin:left center }
+  .plot-box[data-phase=done] .plot-callout { animation:plot-rise .48s ease-out }
+}
+@media (prefers-reduced-motion:reduce) {
+  .plot-pin,.plot-dot,.plot-box .plot-action { transition:none }
+}
+@keyframes plot-pulse { to { color:var(--plot-gold) } }
+@keyframes plot-hit {
+  from { transform:scale(1.13); color:white; text-shadow:0 0 45px #ffdc75 }
+  to { transform:scale(1) }
+}
+@keyframes plot-rise { from { opacity:0; transform:translateY(5px) } }

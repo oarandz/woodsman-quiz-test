@@ -1,0 +1,46 @@
+/* Keep the weekly round's three-second rotation on the foil only. */
+#bfq-board[data-kind=medley] .bfq-layout {grid-template-columns:23% minmax(0,1fr)}
+#bfq-board[data-kind=medley] .bfq-side {grid-template-rows:1fr .96fr 1.84fr}
+#bfq-board[data-kind=medley] .bfq-round-num {font-size:min(8.5cqw,12cqh)}
+#bfq-board[data-kind=medley] .bfq-label {font-size:min(1.8cqw,3.2cqh)}
+#bfq-board[data-kind=medley] .bfq-rules {padding:2.4cqh 1.35cqw}
+.bfq-turntable {min-width:0;min-height:0;display:grid;place-items:center;grid-template-columns:minmax(0,1fr)}
+.bfq-record {
+  width:min(100%,79cqh);aspect-ratio:1;container-type:inline-size;position:relative;
+  display:grid;place-items:center;border-radius:50%;
+  box-shadow:0 .8cqh 0 #364961,0 1.2cqh 0 #071223,0 2.5cqh 4cqh #020611c9;
+}
+.bfq-disc,.bfq-disc::before,.bfq-disc::after {
+  position:absolute;inset:0;border-radius:50%;pointer-events:none;
+}
+.bfq-disc {
+  background:conic-gradient(from -18deg,
+    #657b99,#c8def6 16deg,#faffff 23deg,#b0deff 28deg,#9ca7dc 34deg,#d9c4e5 39deg,
+    #eaeefd 46deg,#9aaac6 61deg,#5d7396 83deg,#c6dbf6 111deg,#f9ffff 119deg,
+    #98ccf0 125deg,#a2a8cc 134deg,#dfebf4 146deg,#8199b7 174deg,#566e8d 189deg,
+    #d2e5ff 214deg,#fff 222deg,#c5e8ff 230deg,#b8b4e6 239deg,#eff8ff 250deg,
+    #728bab 277deg,#b2c6de 299deg,#fff 309deg,#b8d5ee 318deg,#657b99 360deg);
+  box-shadow:inset 0 0 0 .34cqw #d5eaff,inset 0 0 0 .68cqw #4a5e7d,inset 0 0 0 1cqw #f7fbff;
+  animation:vinyl-spin 3s linear infinite paused;
+}
+.bfq-disc.spinning {animation-play-state:running}
+.bfq-disc::before {
+  content:"";inset:1.6%;
+  background:repeating-radial-gradient(closest-side,#11294626 0 .08cqw,transparent .14cqw .46cqw,#fff3 .54cqw .62cqw);
+  box-shadow:inset 0 0 0 .22cqw #506682,inset 0 0 0 .55cqw #d7e5ff7a;
+}
+.bfq-disc::after {
+  content:"";inset:16.5%;border:.25cqw solid #f9fcffa1;
+  box-shadow:0 0 0 .2cqw #122e5380,inset 0 0 0 .9cqw #23385533,inset 0 0 0 1.1cqw #f6faff9c;
+}
+.bfq-hub {
+  position:absolute;inset:21%;display:grid;place-items:center;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 120%,#435e88,#142844 52%,#061020 91%);
+  box-shadow:0 0 0 .4cqw #344866,0 0 0 1cqw #ebf5ff,0 0 0 1.5cqw #101b31,
+    0 0 0 2.2cqw #4d658399,inset 0 0 0 .45cqw #849dbb,inset 0 0 3cqw #030814;
+}
+.bfq-song-number {
+  font-size:55cqw;line-height:1;letter-spacing:.02em;padding-left:.02em;
+  font-variant-numeric:tabular-nums;
+}
+.bfq-song-number.double {font-size:49cqw}
