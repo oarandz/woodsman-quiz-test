@@ -57,11 +57,11 @@ function gate(msg='Open the private link from your host to play.'){
  hero('<div class="eyebrow">'+icon('LockKeyhole')+' Private test</div><h1>Invite only</h1><p>'+esc(msg)+'</p><form id="inviteform"><label for="ticket">Your invite link</label><input id="ticket" type="text" required placeholder="Paste your full link" autocomplete="off"><button class="primary wide">Open quiz</button></form>');
  $('#inviteform').onsubmit=e=>{e.preventDefault();let t=$('#ticket').value.trim();invite=t.includes('#')?new URLSearchParams(t.split('#')[1]).get('join'):t;start()}
 }
-function auth(login=closed||!!get('name'),notice=''){
+function auth(login=closed||!!get('lastPlayer'),notice=''){
  const back=login||closed;
  hero('<div class="eyebrow"><i></i> '+(closed?'Test results':'Test edition')+'</div><h1>'+(closed?'See the results':back?'Welcome back':'Join the quiz')+'</h1>'+
- '<p>'+(back?'Use the name and PIN you picked for this test.':'Choose a name and PIN to save your answers and come back throughout the day.')+'</p>'+
- '<form id="auth"><label for="name">Player name</label><div class="field">'+icon('UserRound')+'<input id="name" required maxlength="24" autocomplete="username" placeholder="Enter your name" value="'+esc(back?get('name'):'')+'"></div>'+
+ '<p>'+(back?'Use the name and PIN you picked for this test.':'Use a nickname and a PIN just for this quiz. Your name, answers and score will be shared with the group at 6pm.')+'</p>'+
+ '<form id="auth"><label for="name">Player name</label><div class="field">'+icon('UserRound')+'<input id="name" required maxlength="24" autocomplete="username" placeholder="Enter your name" value="'+esc(back?get('lastPlayer'):'')+'"></div>'+
  '<label for="pin">'+(back?'Your':'Create a')+' 4-digit PIN</label><div class="field">'+icon('KeyRound')+'<input id="pin" type="password" required pattern="[0-9]{4}" maxlength="4" inputmode="numeric" autocomplete="'+(back?'current-password':'new-password')+'" placeholder="••••"><button type="button" id="peek" class="plain" aria-label="Show PIN">'+icon('Eye')+'</button></div>'+
  '<div class="msg" role="alert">'+esc(notice)+'</div><button class="primary wide" type="submit">'+icon(back?'LogIn':'Play')+(back?'Sign in':'Start playing')+'</button></form>'+
  (closed?'<p class="fine">Entries closed at 6pm on 24 December.</p>':'<div class="switch">'+(back?'New player?':'Already playing?')+' <button class="link" id="toggle">'+(back?'Join the quiz':'Sign in')+'</button></div>'));
@@ -75,7 +75,7 @@ function auth(login=closed||!!get('name'),notice=''){
  }
 }
 function open(d){
- data=d;token=d.token;put('session',token);put('name',data.name);closed=d.closed;verified=true;view=closed?'results':'home';render();
+ data=d;token=d.token;put('session',token);put('lastPlayer',data.name);closed=d.closed;verified=true;view=closed?'results':'home';render();
 }
 async function start(){
  try{
@@ -107,7 +107,7 @@ function expire(){
 }
 $('#exit').onclick=async()=>{
  await flush();if(Object.keys(pending).length){alertUser('Still saving. Please retry when connected.');return}
- try{await api('logout')}catch{alertUser('Signed out on this device.')}expire()
+ try{await api('logout')}catch{alertUser('Signed out on this device.')}put('lastPlayer','');expire()
 }
 function status(text='Saved',bad=false){
  const s=$('#save');if(s){s.innerHTML=icon(bad?'RefreshCw':text==='Saved'?'CheckCheck':'Save')+text;s.classList.toggle('bad',bad);s.disabled=!bad}

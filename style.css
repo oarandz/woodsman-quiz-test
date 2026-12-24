@@ -40,7 +40,7 @@ main.wrap{flex:1;display:flex;flex-direction:column;padding-bottom:1.5rem}
 .mark:before,.mark:after{content:'';position:absolute;top:59%;left:50%;z-index:-1;transform:translate(-50%,-50%) rotate(-6deg);width:116%;height:2px;background:linear-gradient(90deg,transparent,#65b6ff 13%,#fff 55%,#54adff 89%,transparent);box-shadow:0 0 12px #86ceff}
 .mark:after{height:60%;width:122%;box-shadow:none;background:radial-gradient(ellipse,#c3ecff97,#5b9eff47 52%,transparent 71%)}
 .logo{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 11px #000a1d88)}
-.stamp{position:absolute;right:9%;top:67%;font-size:clamp(2.3rem,4.3vw,4rem);transform:rotate(-10deg) skew(-9deg);line-height:.96;padding:.08em .36em .04em;letter-spacing:.02em;border:3px solid white;border-radius:.15em;box-shadow:0 4px 0 #830e3b,0 7px 11px #030510cf}
+.stamp{position:absolute;left:8%;top:82%;font-size:clamp(2.3rem,4.3vw,4rem);transform:rotate(-10deg) skew(-9deg);line-height:.96;padding:.08em .36em .04em;letter-spacing:.02em;border:3px solid white;border-radius:.15em;box-shadow:0 4px 0 #830e3b,0 7px 11px #030510cf}
 .stats{font-size:clamp(1.3rem,2.2vw,1.95rem);letter-spacing:.06em;gap:clamp(12px,1.55vw,26px);color:#edf5ff;text-shadow:0 3px 7px #051423;white-space:nowrap}
 .stats b{color:#f7d27b;font:normal .55em/1 sans-serif}
 .clock{font-size:1.34rem;color:#c8defb;letter-spacing:.05em;justify-content:center;gap:.5rem;font-variant-numeric:tabular-nums}
@@ -164,8 +164,8 @@ dialog h2{margin:1rem 0}dialog li{margin-bottom:.7rem}
  .loc{display:none}.right{gap:.8rem}.plain{font-size:.89rem;gap:.35rem}
  .right:has(#exit:not([hidden])) #help span{display:none}.right .plain{min-width:34px}
  .lobby{grid-template-columns:1fr;gap:1.5rem;padding:1rem 0 .5rem;width:min(100%,455px);align-self:center}
- .art{padding:0}.mark{width:min(90%,330px);margin-bottom:1.15rem}.mark:before,.mark:after{width:110%}
- .stamp{font-size:2rem;border-width:2px}.stats{font-size:clamp(1rem,5vw,1.32rem);gap:.75rem}
+ .art{padding:0}.mark{width:min(90%,330px);margin-bottom:1.68rem}.mark:before,.mark:after{width:110%}
+ .stamp{font-size:clamp(1.45rem,8vw,1.95rem);border-width:2px}.stats{font-size:clamp(1rem,5vw,1.32rem);gap:.75rem}
  .art .clock{margin-top:.8rem;padding:.8rem 0 0;font-size:1.1rem}
  .entry,.sheet{padding:1.38rem;border-radius:18px}
  .entry h1{font-size:2.7rem;margin:.42rem 0}
